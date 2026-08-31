@@ -6,6 +6,11 @@ FROM evilbeaver/onescript:latest
 
 WORKDIR /oneflag
 
+# В образе opm 1.4.1 - он не принимает четырёхсегментные версии вроде entity 3.4.3.1.
+# Версия закреплена: opm 1.5.0 разбирает такие версии, но ставит reflector 0.6.1,
+# который на OneScript 2.1 падает с «Тип не зарегистрирован (Object)».
+RUN opm update opm@1.6.5
+
 # Слой зависимостей меняется реже исходников, поэтому packagedef копируется первым
 COPY packagedef ./packagedef
 RUN opm install
