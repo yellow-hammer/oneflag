@@ -62,9 +62,6 @@ oscript src/main.os serve
 | Ошибки API | [problem-details](https://github.com/yellow-hammer/problem-details), RFC 9457 |
 | Метрики | [prometheus](https://github.com/yellow-hammer/prometheus) и `prometheus-metrics embed` |
 
-Контроллеры лежат в `app`, а не в `src`, потому что заготовка winow читает каталог контроллеров раньше, чем autumn
-применяет `autumn-properties.json`, и всегда получает значение по умолчанию `./app`.
-
 ## Модель флага
 
 ```json
