@@ -44,6 +44,7 @@ services:
         condition: service_healthy
     environment:
       ONEFLAG_SDK_KEY: local-sdk-key
+      ONEFLAG_PUBLIC_URL: http://localhost:3333
     command: >
       oscript /oneflag/demo/ЖивойКлиент.os
       http://oneflag:3333 local-sdk-key dev 600
