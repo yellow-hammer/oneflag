@@ -2,9 +2,13 @@ tests/
 docs/
 tasks/
 .github/
+.git
 .cursor/
 data/
 oscript_modules/
+src/oscript.cfg
+examples/
+out/
 build/
 *.ospx
 *.log
