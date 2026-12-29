@@ -211,7 +211,7 @@ OpenFeature.УстановитьПровайдер(
 
 | Переменная | По умолчанию | Назначение |
 |---|---|---|
-| `ONEFLAG_PORT` | `3333` | Порт HTTP-сервера |
+| `ONEFLAG_PORT` | `3333` | Внешний порт Docker Compose |
 | `ONEFLAG_STORAGE_KIND` | `sqlite` | Вид хранилища: sqlite, postgresql, json, memory |
 | `ONEFLAG_STORAGE` | `data/oneflag.db` | Строка соединения или путь |
 | `ONEFLAG_SECRET` | - | Секрет подписи токенов, **обязательно замените** |
