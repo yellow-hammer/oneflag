@@ -36,11 +36,13 @@ services:
   # Смотреть вывод: docker compose logs -f demo-client
   demo-client:
     image: oneflag:local
+    pull_policy: never
     container_name: oneflag-demo-client
     profiles: ["demo"]
     depends_on:
       oneflag:
         condition: service_healthy
+        restart: true
     environment:
       ONEFLAG_SDK_KEY: local-sdk-key
       ONEFLAG_PUBLIC_URL: http://localhost:${ONEFLAG_PORT:-3333}
