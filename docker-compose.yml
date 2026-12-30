@@ -18,9 +18,8 @@ services:
     image: oneflag:local
     container_name: oneflag
     ports:
-      - "3333:3333"
+      - "${ONEFLAG_PORT:-3333}:3333"
     environment:
-      ONEFLAG_PORT: "3333"
       ONEFLAG_STORAGE: /oneflag/data/oneflag.json
       # Значения для локального стенда. Для реальной установки задайте свои.
       ONEFLAG_SECRET: демонстрационный-секрет-замените-в-продакшене
@@ -44,7 +43,7 @@ services:
         condition: service_healthy
     environment:
       ONEFLAG_SDK_KEY: local-sdk-key
-      ONEFLAG_PUBLIC_URL: http://localhost:3333
+      ONEFLAG_PUBLIC_URL: http://localhost:${ONEFLAG_PORT:-3333}
     command: >
       oscript /oneflag/demo/ЖивойКлиент.os
       http://oneflag:3333 local-sdk-key dev 600
