@@ -13,6 +13,7 @@ jobs:
   release:
     uses: autumn-library/workflows/.github/workflows/release.yml@main
     with:
+      opm_version: '1.7.1'
       package_mask: "oneflag-*.ospx"
     secrets:
       PUSH_TOKEN: ${{ secrets.PUSH_TOKEN }}

@@ -160,7 +160,7 @@ body {
 /* Процентная выкатка */
 
 .выкатка { display: flex; align-items: center; gap: 10px; }
-.выкатка input[type=range] { width: 120px; accent-color: var(--акцент); }
+.выкатка input[type=range] { width: 120px; padding-inline: 0; accent-color: var(--акцент); }
 .процент { font-size: 13px; color: var(--текст-приглушённый); min-width: 38px; }
 
 /* Формы */

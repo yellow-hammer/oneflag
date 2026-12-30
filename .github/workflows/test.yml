@@ -17,5 +17,7 @@ jobs:
     uses: autumn-library/workflows/.github/workflows/test.yml@main
     with:
       oscript_version: ${{ matrix.oscript_version }}
+      opm_version: '1.7.1'
       test_engine: oneunit
+      oneunit_version: '0.5.2'
       test_dir_paths: ./tests
