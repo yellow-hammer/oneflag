@@ -1,7 +1,6 @@
-# HTTP API OneFlag
+# API OneFlag
 
-OneFlag публикуется как приложение, а не как библиотека: экспортируемых классов у пакета нет, публичный контракт -
-это HTTP-эндпоинты. Здесь их полный список.
+Для управления флагами и оценки используйте HTTP, для подписки на изменения — SSE или WebSocket.
 
 ## Разделы
 
@@ -65,6 +64,7 @@ Content-Type: application/problem+json
 | `POST /api/evaluate/all` | [Оценка](Оценка.md#оценить-все-флаги) |
 | `GET /api/snapshot?env=dev` | [Оценка](Оценка.md#снимок-конфигурации) |
 | `GET /stream` | [Оценка](Оценка.md#поток-изменений) |
+| `WS /ws/flags` | [Уведомления по WebSocket](Оценка.md#уведомления-по-websocket) |
 | `GET /healthz` | [Служебные](Служебные.md#healthz) |
 | `GET /metrics` | [Служебные](Служебные.md#metrics) |
 | `GET /stream/info` | [Служебные](Служебные.md#streaminfo) |

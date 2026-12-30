@@ -21,3 +21,40 @@ jobs:
       test_engine: oneunit
       oneunit_version: '0.5.2'
       test_dir_paths: ./tests
+
+  websocket:
+    name: WebSocket и SSE с PostgreSQL в Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: oneflag
+          POSTGRES_PASSWORD: local-test
+        options: >-
+          --health-cmd "pg_isready -U oneflag"
+          --health-interval 2s --health-timeout 5s --health-retries 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Собрать образ
+        run: docker build -t oneflag:test .
+      - name: Проверить подписки и снимок
+        env:
+          NETWORK: ${{ job.services.postgres.network }}
+          ONEFLAG_STORAGE: Host=postgres;Database=oneflag;Username=oneflag;Password=local-test
+          ONEFLAG_SDK_KEY: local-sdk-key
+        run: |
+          docker run -d --name oneflag --network "$NETWORK" \
+            -e ONEFLAG_STORAGE_KIND=postgresql -e ONEFLAG_STORAGE -e ONEFLAG_SDK_KEY \
+            --health-interval=3s oneflag:test
+          trap 'docker logs oneflag && docker rm -fv oneflag' EXIT
+          for attempt in {1..30}; do
+            [ "$(docker inspect -f '{{.State.Health.Status}}' oneflag)" = healthy ] && break
+            sleep 2
+          done
+          test "$(docker inspect -f '{{.State.Health.Status}}' oneflag)" = healthy
+          docker cp tasks/test-websocket.os oneflag:/oneflag/test-websocket.os
+          docker exec oneflag oscript test-websocket.os
